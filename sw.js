@@ -1,4 +1,4 @@
-const CACHE = "trick-log-v2";
+const CACHE = "trick-log-v3";
 const ASSETS = [
   "./",
   "./index.html",
