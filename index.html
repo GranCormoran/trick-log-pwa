@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<title>Trick Log</title>
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#141310">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Trick Log">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --grip:#141310;
+    --grip-2:#1c1a15;
+    --grip-3:#252118;
+    --chalk:#ece7d8;
+    --chalk-dim:#8b8574;
+    --line:#332e24;
+    --marker:#f04e23;
+    --marker-soft:rgba(240,78,35,.14);
+    --land:#cfe06b;
+    --land-soft:rgba(207,224,107,.12);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--grip);color:var(--chalk);
+    font-family:"Space Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E")}
+  .wrap{position:relative;z-index:1;max-width:440px;margin:0 auto;
+    padding:calc(26px + env(safe-area-inset-top)) 18px calc(60px + env(safe-area-inset-bottom))}
+
+  .eyebrow{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--chalk-dim);margin:0 0 6px}
+  h1{font-family:"Anton",sans-serif;font-weight:400;font-size:54px;line-height:.9;
+    letter-spacing:.01em;margin:0;text-transform:uppercase}
+  h1 .dot{color:var(--marker)}
+
+  .hero{display:flex;align-items:baseline;gap:14px;margin:26px 0 4px}
+  .count{font-family:"Anton",sans-serif;font-size:78px;line-height:.8;color:var(--marker)}
+  .count-meta{font-family:"Space Mono",monospace;font-size:12px;color:var(--chalk-dim);
+    text-transform:uppercase;letter-spacing:.14em;line-height:1.5}
+  .count-meta b{color:var(--chalk);font-weight:700}
+
+  .cats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 4px}
+  .cat{background:var(--grip-2);border:1px solid var(--line);border-radius:14px;
+    padding:13px 14px 14px;cursor:pointer;text-align:left;transition:border-color .18s,background .18s;
+    color:inherit;font-family:inherit}
+  .cat.on{border-color:var(--marker);background:var(--grip-3)}
+  .cat-name{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--chalk-dim)}
+  .cat.on .cat-name{color:var(--chalk)}
+  .cat-num{font-family:"Anton",sans-serif;font-size:26px;margin:6px 0 9px;line-height:1}
+  .cat-num span{color:var(--chalk-dim);font-size:15px}
+  .bar{height:5px;border-radius:99px;background:#0d0c09;overflow:hidden}
+  .bar > i{display:block;height:100%;background:var(--marker);border-radius:99px;
+    transition:width .35s cubic-bezier(.4,0,.2,1)}
+
+  .lbl{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--chalk-dim);margin:30px 0 12px;
+    display:flex;align-items:center;gap:10px}
+  .lbl::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  .next{display:flex;flex-direction:column;gap:8px}
+  .next-row{display:flex;align-items:center;gap:12px;background:var(--grip-2);
+    border:1px solid var(--line);border-radius:12px;padding:12px 13px}
+  .next-row .nm{flex:1;font-weight:600;font-size:15px}
+  .next-row .tg{font-family:"Space Mono",monospace;font-size:10px;color:var(--chalk-dim);
+    letter-spacing:.1em;text-transform:uppercase}
+  .log-btn{border:1px solid var(--marker);color:var(--marker);background:transparent;
+    font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    padding:7px 12px;border-radius:9px;cursor:pointer;font-weight:700;transition:background .15s,color .15s}
+  .log-btn:active{background:var(--marker);color:var(--grip)}
+  .next-empty{font-size:14px;color:var(--chalk-dim);padding:6px 2px;line-height:1.5}
+
+  .tier{font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--chalk-dim);margin:20px 0 8px;padding-left:2px}
+  .row{display:flex;align-items:center;gap:13px;padding:13px 4px;border-bottom:1px solid var(--line);
+    cursor:pointer}
+  .row:last-child{border-bottom:0}
+  .tick{width:24px;height:24px;flex:none;border-radius:50%;border:2px solid var(--chalk-dim);
+    display:grid;place-items:center;transition:border-color .15s}
+  .row.done{cursor:default}
+  .row.done .name{color:var(--chalk-dim)}
+  .row.done .tick{border-color:var(--land);background:var(--land-soft)}
+  .row.done .tick svg{stroke:var(--land)}
+  .tick svg{width:13px;height:13px;stroke:transparent;stroke-width:3;fill:none;
+    stroke-linecap:round;stroke-linejoin:round}
+  .name{flex:1;font-size:16px;font-weight:500}
+  .pop{animation:pop .32s cubic-bezier(.34,1.56,.64,1)}
+  @keyframes pop{0%{transform:scale(.5) rotate(-12deg)}60%{transform:scale(1.18) rotate(4deg)}100%{transform:scale(1)}}
+  .date{font-family:"Space Mono",monospace;font-size:12px;color:var(--land);background:transparent;
+    border:0;padding:2px 0;width:120px;text-align:right;cursor:pointer;letter-spacing:.02em}
+  .date::-webkit-calendar-picker-indicator{filter:invert(.7);opacity:.55;cursor:pointer}
+  .undo{border:0;background:transparent;color:var(--chalk-dim);cursor:pointer;font-size:16px;
+    padding:2px 4px;line-height:1;flex:none}
+  .undo:active{color:var(--marker)}
+
+  .add-toggle{margin-top:26px;width:100%;background:transparent;border:1px dashed var(--line);
+    color:var(--chalk-dim);border-radius:12px;padding:12px;cursor:pointer;
+    font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+  .add-form{margin-top:10px;background:var(--grip-2);border:1px solid var(--line);border-radius:12px;
+    padding:14px;display:none;gap:10px;flex-direction:column}
+  .add-form.open{display:flex}
+  .add-form input,.add-form select{background:var(--grip);border:1px solid var(--line);
+    color:var(--chalk);border-radius:9px;padding:11px 12px;font-family:inherit;font-size:16px}
+  .add-form input:focus,.add-form select:focus{outline:none;border-color:var(--marker)}
+  .add-save{background:var(--marker);border:0;color:var(--grip);border-radius:9px;padding:12px;
+    font-family:"Space Mono",monospace;font-weight:700;font-size:12px;letter-spacing:.12em;
+    text-transform:uppercase;cursor:pointer}
+
+  .foot{margin-top:34px;text-align:center;font-family:"Space Mono",monospace;font-size:10px;
+    color:var(--line);letter-spacing:.15em;text-transform:uppercase}
+
+  .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));
+    transform:translateX(-50%) translateY(20px);
+    background:var(--grip-3);border:1px solid var(--line);color:var(--chalk);
+    padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;transition:.25s;z-index:5;
+    pointer-events:none;max-width:90%}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media (prefers-reduced-motion:reduce){.pop{animation:none}.bar>i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">flatground &times; transition &middot; landed &amp; dated</p>
+  <h1>Trick<span class="dot">.</span><br>Log</h1>
+
+  <div class="hero">
+    <div class="count" id="total">0</div>
+    <div class="count-meta">tricks<br>landed<br><b id="totalOf">/ 0</b></div>
+  </div>
+
+  <div class="cats" id="cats"></div>
+
+  <div class="lbl">Next up</div>
+  <div class="next" id="next"></div>
+
+  <div id="list"></div>
+
+  <button class="add-toggle" id="addToggle">+ Add your own trick</button>
+  <div class="add-form" id="addForm">
+    <input id="addName" type="text" placeholder="Trick name" maxlength="40">
+    <select id="addTier">
+      <option value="1">Foundations</option>
+      <option value="2" selected>Building up</option>
+      <option value="3">Going for it</option>
+    </select>
+    <button class="add-save" id="addSave">Add to list</button>
+  </div>
+
+  <div class="foot">keep stomping &middot; barcelona jul 15</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const TIER_LABEL = {1:"Foundations",2:"Building up",3:"Going for it"};
+const CATS = {flat:"Flatground", trans:"Transition"};
+
+const TRICKS = [
+  {id:"ollie",       name:"Ollie",                cat:"flat", tier:1},
+  {id:"fakie-ollie", name:"Fakie ollie",          cat:"flat", tier:1},
+  {id:"nollie",      name:"Nollie",               cat:"flat", tier:1},
+  {id:"bs-shove",    name:"Backside pop shove-it", cat:"flat",tier:1},
+  {id:"fs-shove",    name:"Frontside pop shove-it",cat:"flat",tier:1},
+  {id:"fs-180",      name:"Frontside 180",        cat:"flat", tier:1},
+  {id:"bs-180",      name:"Backside 180",         cat:"flat", tier:1},
+  {id:"kickflip",    name:"Kickflip",             cat:"flat", tier:2},
+  {id:"heelflip",    name:"Heelflip",             cat:"flat", tier:2},
+  {id:"varial-kf",   name:"Varial kickflip",      cat:"flat", tier:2},
+  {id:"varial-hf",   name:"Varial heelflip",      cat:"flat", tier:2},
+  {id:"hardflip",    name:"Hardflip",             cat:"flat", tier:3},
+  {id:"inward-heel", name:"Inward heelflip",      cat:"flat", tier:3},
+  {id:"treflip",     name:"360 flip (tre)",       cat:"flat", tier:3},
+  {id:"bigspin",     name:"Bigspin",              cat:"flat", tier:3},
+  {id:"nollie-kf",   name:"Nollie kickflip",      cat:"flat", tier:3},
+  {id:"switch-kf",   name:"Switch kickflip",      cat:"flat", tier:3},
+  {id:"laserflip",   name:"Laser flip",           cat:"flat", tier:3},
+  {id:"drop-in",     name:"Drop in",              cat:"trans",tier:1},
+  {id:"pump",        name:"Pump & carve",         cat:"trans",tier:1},
+  {id:"fs-kickturn", name:"Frontside kickturn",   cat:"trans",tier:1},
+  {id:"bs-kickturn", name:"Backside kickturn",    cat:"trans",tier:1},
+  {id:"rock-fakie",  name:"Rock to fakie",        cat:"trans",tier:1},
+  {id:"rock-roll",   name:"Rock 'n' roll",        cat:"trans",tier:2},
+  {id:"axle",        name:"Axle stall (50-50)",   cat:"trans",tier:2},
+  {id:"tail-stall",  name:"Tail stall",           cat:"trans",tier:2},
+  {id:"nose-stall",  name:"Nose stall",           cat:"trans",tier:2},
+  {id:"bs-disaster", name:"Backside disaster",    cat:"trans",tier:2},
+  {id:"feeble",      name:"Feeble stall",         cat:"trans",tier:3},
+  {id:"smith",       name:"Smith stall",          cat:"trans",tier:3},
+  {id:"blunt-fakie", name:"Blunt to fakie",       cat:"trans",tier:3},
+  {id:"bs-air",      name:"Backside air",         cat:"trans",tier:3},
+  {id:"fs-air",      name:"Frontside air",        cat:"trans",tier:3},
+];
+
+let state = {landed:{}, custom:[]};
+let activeCat = "flat";
+let justLanded = null;
+
+const KEY = "skatelog:v1";
+function load(){
+  try{ const raw = localStorage.getItem(KEY);
+    if(raw){ const p = JSON.parse(raw); state.landed = p.landed||{}; state.custom = p.custom||[]; }
+  }catch(e){}
+}
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(state)); }
+  catch(e){ toast("Couldn't save to this device."); }
+}
+
+const all = () => [...TRICKS, ...state.custom];
+const idx = new Map();
+function reindex(){ idx.clear(); all().forEach((t,i)=>idx.set(t.id,i)); }
+const forCat = c => all().filter(t=>t.cat===c)
+  .sort((a,b)=> a.tier-b.tier || idx.get(a.id)-idx.get(b.id));
+const isDone = id => !!state.landed[id];
+const today = () => new Date().toISOString().slice(0,10);
+
+function markLanded(id){ state.landed[id] = today(); justLanded = id; save(); render(); }
+function unLog(id){ delete state.landed[id]; save(); render(); }
+function setDate(id,val){ if(val){ state.landed[id]=val; save(); } }
+
+function tickSVG(){ return '<svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 5"/></svg>'; }
+
+function render(){
+  reindex();
+  document.getElementById("total").textContent = Object.keys(state.landed).length;
+  document.getElementById("totalOf").textContent = "/ " + all().length;
+
+  const cats = document.getElementById("cats");
+  cats.innerHTML = Object.entries(CATS).map(([c,label])=>{
+    const list = forCat(c);
+    const done = list.filter(t=>isDone(t.id)).length;
+    const pct = list.length ? Math.round(done/list.length*100) : 0;
+    return `<button class="cat ${c===activeCat?'on':''}" data-cat="${c}">
+      <div class="cat-name">${label}</div>
+      <div class="cat-num">${done}<span>/${list.length}</span></div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+    </button>`;
+  }).join("");
+
+  const upcoming = forCat(activeCat).filter(t=>!isDone(t.id)).slice(0,3);
+  const next = document.getElementById("next");
+  next.innerHTML = upcoming.length
+    ? upcoming.map(t=>`<div class="next-row">
+        <div class="nm">${t.name}</div>
+        <div class="tg">${TIER_LABEL[t.tier]}</div>
+        <button class="log-btn" data-log="${t.id}">Log it</button>
+      </div>`).join("")
+    : `<div class="next-empty">Every ${CATS[activeCat].toLowerCase()} trick on the list is landed. Add your own below to keep the ladder going.</div>`;
+
+  const list = document.getElementById("list");
+  let html = "", lastTier = null;
+  forCat(activeCat).forEach(t=>{
+    if(t.tier !== lastTier){ html += `<div class="tier">${TIER_LABEL[t.tier]}</div>`; lastTier = t.tier; }
+    if(isDone(t.id)){
+      html += `<div class="row done">
+        <div class="tick ${t.id===justLanded?'pop':''}">${tickSVG()}</div>
+        <div class="name">${t.name}</div>
+        <input class="date" type="date" value="${state.landed[t.id]}" data-date="${t.id}">
+        <button class="undo" data-undo="${t.id}" title="Un-log">&times;</button>
+      </div>`;
+    } else {
+      html += `<div class="row" data-mark="${t.id}">
+        <div class="tick"></div><div class="name">${t.name}</div></div>`;
+    }
+  });
+  list.innerHTML = html;
+  justLanded = null;
+}
+
+document.addEventListener("click", e=>{
+  const cat = e.target.closest("[data-cat]"); if(cat){ activeCat = cat.dataset.cat; render(); return; }
+  const log = e.target.closest("[data-log]"); if(log){ markLanded(log.dataset.log); return; }
+  const mark = e.target.closest("[data-mark]"); if(mark){ markLanded(mark.dataset.mark); return; }
+  const undo = e.target.closest("[data-undo]"); if(undo){ unLog(undo.dataset.undo); return; }
+});
+document.addEventListener("change", e=>{
+  const d = e.target.closest("[data-date]"); if(d){ setDate(d.dataset.date, d.value); }
+});
+
+document.getElementById("addToggle").addEventListener("click", ()=>{
+  document.getElementById("addForm").classList.toggle("open");
+});
+document.getElementById("addSave").addEventListener("click", ()=>{
+  const nm = document.getElementById("addName").value.trim();
+  const tier = +document.getElementById("addTier").value;
+  if(!nm){ toast("Give it a name first."); return; }
+  state.custom.push({id:"c-"+Date.now(), name:nm, cat:activeCat, tier});
+  document.getElementById("addName").value = "";
+  document.getElementById("addForm").classList.remove("open");
+  save(); render(); toast(`Added "${nm}" to ${CATS[activeCat]}.`);
+});
+
+let toastT;
+function toast(msg){
+  const el = document.getElementById("toast");
+  el.textContent = msg; el.classList.add("show");
+  clearTimeout(toastT); toastT = setTimeout(()=>el.classList.remove("show"), 2600);
+}
+
+load(); render();
+
+if("serviceWorker" in navigator){
+  window.addEventListener("load", ()=> navigator.serviceWorker.register("sw.js").catch(()=>{}));
+}
+</script>
+</body>
+</html>
