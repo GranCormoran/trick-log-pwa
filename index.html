@@ -14,13 +14,13 @@
 <meta name="apple-mobile-web-app-title" content="Trick Log">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 
-<!-- Fonts: Archivo Black (masthead/numbers), Archivo (body/UI), Space Mono (eyebrows/labels/dates) -->
+<!-- Fonts: Fraunces (retro '70s Cooper-esque soft serif; display + body via opsz/SOFT/WONK axes), Space Mono (eyebrows/labels/dates) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..900,0..100,0..1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 
 <style>
-  /* Fonts loaded from Google Fonts in <head>: Archivo Black, Archivo, Space Mono. */
+  /* Fonts loaded from Google Fonts in <head>: Fraunces (retro soft serif), Space Mono. */
   :root{
     --paper:#EBE4D1;
     --paper-2:#E1D8C0;
@@ -35,7 +35,8 @@
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;background:var(--paper);color:var(--ink);
-    font-family:"Archivo",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+    font-family:"Fraunces",Georgia,"Times New Roman",serif;font-variation-settings:"opsz" 24,"SOFT" 20;
+    -webkit-font-smoothing:antialiased}
   /* Subtle warm paper grain — riso/letterpress texture, faint multiply. */
   body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
     mix-blend-mode:multiply;opacity:.55;
@@ -49,12 +50,15 @@
 
   .eyebrow{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.22em;
     text-transform:uppercase;color:var(--ink-soft);margin:0 0 6px}
-  h1{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:54px;line-height:.9;
-    letter-spacing:-.01em;margin:0;text-transform:uppercase}
+  h1{font-family:"Fraunces",Georgia,serif;font-weight:900;
+    font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 1;
+    font-size:58px;line-height:.9;letter-spacing:-.01em;margin:0;text-transform:uppercase}
   h1 .dot{color:var(--brick)}
 
   .hero{display:flex;align-items:baseline;gap:14px;margin:26px 0 4px}
-  .count{font-family:"Archivo Black",sans-serif;font-size:78px;line-height:.8;color:var(--brick)}
+  .count{font-family:"Fraunces",Georgia,serif;font-weight:900;
+    font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 1;
+    font-size:82px;line-height:.8;color:var(--brick)}
   .count-meta{font-family:"Space Mono",monospace;font-size:12px;color:var(--ink-soft);
     text-transform:uppercase;letter-spacing:.14em;line-height:1.5}
   .count-meta b{color:var(--ink);font-weight:700}
@@ -67,7 +71,9 @@
   .cat-name{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.14em;
     text-transform:uppercase;color:var(--ink-soft)}
   .cat.on .cat-name{color:var(--ink)}
-  .cat-num{font-family:"Archivo Black",sans-serif;font-size:26px;margin:6px 0 9px;line-height:1}
+  .cat-num{font-family:"Fraunces",Georgia,serif;font-weight:900;
+    font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 1;
+    font-size:28px;margin:6px 0 9px;line-height:1}
   .cat-num span{color:var(--ink-soft);font-size:15px}
   .bar{height:5px;border-radius:99px;background:var(--line);overflow:hidden}
   .bar > i{display:block;height:100%;background:var(--brick);border-radius:99px;
