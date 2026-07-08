@@ -109,7 +109,8 @@
   .row.done .tick svg{stroke:var(--ink)}
   .tick svg{width:13px;height:13px;stroke:transparent;stroke-width:3;fill:none;
     stroke-linecap:round;stroke-linejoin:round}
-  .name{flex:1;font-size:16px;font-weight:500}
+  .name{flex:1;min-width:0;font-size:16px;font-weight:500;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   /* Printed ink-stamp: presses down from above with a slight rotation. */
   .pop{animation:stamp .3s cubic-bezier(.2,.75,.3,1)}
   @keyframes stamp{
@@ -122,6 +123,18 @@
   .undo{border:0;background:transparent;color:var(--ink-soft);cursor:pointer;font-size:16px;
     padding:2px 4px;line-height:1;flex:none}
   .undo:active{color:var(--brick)}
+  /* Custom-trick management: rename + delete controls on user-added rows. */
+  .rowbtn{border:0;background:transparent;color:var(--ink-soft);cursor:pointer;flex:none;
+    font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+    padding:4px 5px;line-height:1}
+  .rowbtn:active{color:var(--brick)}
+  .row.editing{gap:10px}
+  .rename-input{flex:1;min-width:0;background:var(--paper-2);border:1px solid var(--brick);
+    color:var(--ink);border-radius:8px;padding:9px 10px;font-family:inherit;font-size:16px}
+  .rename-input:focus{outline:none}
+  .save-rename{flex:none;border:0;background:var(--brick);color:var(--paper);border-radius:8px;
+    padding:9px 12px;font-family:"Space Mono",monospace;font-weight:700;font-size:11px;
+    letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
 
   .add-toggle{margin-top:26px;width:100%;background:transparent;border:1px dashed var(--line);
     color:var(--ink-soft);border-radius:12px;padding:12px;cursor:pointer;
@@ -224,6 +237,7 @@ const TRICKS = [
 let state = {landed:{}, custom:[]};
 let activeCat = "flat";
 let justLanded = null;
+let editing = null;
 
 const KEY = "skatelog:v1";
 function load(){
@@ -247,6 +261,27 @@ const today = () => new Date().toISOString().slice(0,10);
 function markLanded(id){ state.landed[id] = today(); justLanded = id; save(); render(); }
 function unLog(id){ delete state.landed[id]; save(); render(); }
 function setDate(id,val){ if(val){ state.landed[id]=val; save(); } }
+
+// Delete / rename apply only to custom (user-added) tricks — the seeded list is fixed.
+function deleteTrick(id){
+  if(!state.custom.some(t=>t.id===id)) return;
+  state.custom = state.custom.filter(t=>t.id!==id);
+  delete state.landed[id];
+  if(editing===id) editing = null;
+  save(); render(); toast("Trick removed.");
+}
+function startRename(id){ if(state.custom.some(t=>t.id===id)){ editing = id; render(); } }
+function commitRename(id){
+  const t = state.custom.find(x=>x.id===id);
+  const inp = document.querySelector(`[data-rename="${id}"]`);
+  if(!t || !inp){ editing = null; render(); return; }
+  const v = inp.value.trim();
+  if(!v){ toast("Give it a name first."); return; }
+  t.name = v; editing = null; save(); render();
+}
+function cancelRename(){ editing = null; render(); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")
+  .replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 
 function tickSVG(){ return '<svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 5"/></svg>'; }
 
@@ -278,33 +313,59 @@ function render(){
     : `<div class="next-empty">Every ${CATS[activeCat].toLowerCase()} trick on the list is landed. Add your own below to keep the ladder going.</div>`;
 
   const list = document.getElementById("list");
+  const customIds = new Set(state.custom.map(t=>t.id));
   let html = "", lastTier = null;
   forCat(activeCat).forEach(t=>{
     if(t.tier !== lastTier){ html += `<div class="tier">${TIER_LABEL[t.tier]}</div>`; lastTier = t.tier; }
+    const custom = customIds.has(t.id);
+    if(editing === t.id){
+      html += `<div class="row editing ${isDone(t.id)?'done':''}">
+        <div class="tick">${isDone(t.id)?tickSVG():''}</div>
+        <input class="rename-input" data-rename="${t.id}" value="${esc(t.name)}" maxlength="40">
+        <button class="save-rename" data-saverename="${t.id}">Save</button>
+      </div>`;
+      return;
+    }
     if(isDone(t.id)){
       html += `<div class="row done">
         <div class="tick ${t.id===justLanded?'pop':''}">${tickSVG()}</div>
         <div class="name">${t.name}</div>
         <input class="date" type="date" value="${state.landed[t.id]}" data-date="${t.id}">
+        ${custom?`<button class="rowbtn" data-edit="${t.id}" title="Rename trick">edit</button>`:``}
         <button class="undo" data-undo="${t.id}" title="Un-log">&times;</button>
+        ${custom?`<button class="rowbtn del" data-del="${t.id}" title="Delete trick">del</button>`:``}
       </div>`;
     } else {
       html += `<div class="row" data-mark="${t.id}">
-        <div class="tick"></div><div class="name">${t.name}</div></div>`;
+        <div class="tick"></div><div class="name">${t.name}</div>
+        ${custom?`<button class="rowbtn" data-edit="${t.id}" title="Rename trick">edit</button><button class="rowbtn del" data-del="${t.id}" title="Delete trick">del</button>`:``}
+      </div>`;
     }
   });
   list.innerHTML = html;
   justLanded = null;
+  if(editing){
+    const inp = document.querySelector(`[data-rename="${editing}"]`);
+    if(inp){ inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+  }
 }
 
 document.addEventListener("click", e=>{
   const cat = e.target.closest("[data-cat]"); if(cat){ activeCat = cat.dataset.cat; render(); return; }
   const log = e.target.closest("[data-log]"); if(log){ markLanded(log.dataset.log); return; }
+  const del = e.target.closest("[data-del]"); if(del){ deleteTrick(del.dataset.del); return; }
+  const edit = e.target.closest("[data-edit]"); if(edit){ startRename(edit.dataset.edit); return; }
+  const sr = e.target.closest("[data-saverename]"); if(sr){ commitRename(sr.dataset.saverename); return; }
   const mark = e.target.closest("[data-mark]"); if(mark){ markLanded(mark.dataset.mark); return; }
   const undo = e.target.closest("[data-undo]"); if(undo){ unLog(undo.dataset.undo); return; }
 });
 document.addEventListener("change", e=>{
   const d = e.target.closest("[data-date]"); if(d){ setDate(d.dataset.date, d.value); }
+});
+document.addEventListener("keydown", e=>{
+  const r = e.target.closest && e.target.closest("[data-rename]"); if(!r) return;
+  if(e.key === "Enter"){ e.preventDefault(); commitRename(r.dataset.rename); }
+  else if(e.key === "Escape"){ e.preventDefault(); cancelRename(); }
 });
 
 document.getElementById("addToggle").addEventListener("click", ()=>{

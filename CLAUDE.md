@@ -4,7 +4,9 @@
 trick progression. Single-user, no backend. Categories: Flatground and
 Transition. Tricks are pre-seeded and difficulty-ordered into three tiers
 (Foundations / Building up / Going for it). User taps a trick to log it with
-today's date (editable), can un-log, and can add custom tricks. "Next up"
+today's date (editable), can un-log, and can add custom tricks. Custom
+(user-added) tricks can also be renamed (inline `edit`) or removed (`del`);
+the seeded trick list is fixed. "Next up"
 surfaces the lowest unlanded tricks in the active category.
 
 **Stack:** Plain HTML/CSS/JS, no framework, no build step. Persistence via
