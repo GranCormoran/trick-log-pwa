@@ -7,144 +7,135 @@
 
 <!-- PWA -->
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#141310">
+<meta name="theme-color" content="#EBE4D1">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Trick Log">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 
+<!-- Fonts: Archivo Black (masthead/numbers), Archivo (body/UI), Space Mono (eyebrows/labels/dates) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
 <style>
-  /* Self-hosted fonts (was Google Fonts) — kept for true offline. */
-  @font-face{font-family:"Anton";font-style:normal;font-weight:400;font-display:swap;
-    src:url("fonts/anton-latin.woff2") format("woff2");
-    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-  @font-face{font-family:"Anton";font-style:normal;font-weight:400;font-display:swap;
-    src:url("fonts/anton-latin-ext.woff2") format("woff2");
-    unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-  @font-face{font-family:"Space Grotesk";font-style:normal;font-weight:400 700;font-display:swap;
-    src:url("fonts/spacegrotesk-latin.woff2") format("woff2");
-    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-  @font-face{font-family:"Space Grotesk";font-style:normal;font-weight:400 700;font-display:swap;
-    src:url("fonts/spacegrotesk-latin-ext.woff2") format("woff2");
-    unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-  @font-face{font-family:"Space Mono";font-style:normal;font-weight:400;font-display:swap;
-    src:url("fonts/spacemono-400-latin.woff2") format("woff2");
-    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-  @font-face{font-family:"Space Mono";font-style:normal;font-weight:400;font-display:swap;
-    src:url("fonts/spacemono-400-latin-ext.woff2") format("woff2");
-    unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-  @font-face{font-family:"Space Mono";font-style:normal;font-weight:700;font-display:swap;
-    src:url("fonts/spacemono-700-latin.woff2") format("woff2");
-    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-  @font-face{font-family:"Space Mono";font-style:normal;font-weight:700;font-display:swap;
-    src:url("fonts/spacemono-700-latin-ext.woff2") format("woff2");
-    unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  /* Fonts loaded from Google Fonts in <head>: Archivo Black, Archivo, Space Mono. */
   :root{
-    --grip:#141310;
-    --grip-2:#1c1a15;
-    --grip-3:#252118;
-    --chalk:#ece7d8;
-    --chalk-dim:#8b8574;
-    --line:#332e24;
-    --marker:#f04e23;
-    --marker-soft:rgba(240,78,35,.14);
-    --land:#cfe06b;
-    --land-soft:rgba(207,224,107,.12);
+    --paper:#EBE4D1;
+    --paper-2:#E1D8C0;
+    --ink:#23291F;
+    --ink-soft:#6E6A50;
+    --line:#CDBF9E;
+    --brick:#C63A24;
+    --ember:#D9662E;
+    --gold:#E0A426;
+    --brick-soft:rgba(198,58,36,.10);
+    --gold-soft:rgba(224,164,38,.16);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;background:var(--grip);color:var(--chalk);
-    font-family:"Space Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E")}
+  html,body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Archivo",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  /* Subtle warm paper grain — riso/letterpress texture, faint multiply. */
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    mix-blend-mode:multiply;opacity:.55;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E")}
   .wrap{position:relative;z-index:1;max-width:440px;margin:0 auto;
     padding:calc(26px + env(safe-area-inset-top)) 18px calc(60px + env(safe-area-inset-bottom))}
 
+  /* Visible keyboard focus for accessibility. */
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,
+  [data-mark]:focus-visible{outline:2px solid var(--brick);outline-offset:2px;border-radius:6px}
+
   .eyebrow{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.22em;
-    text-transform:uppercase;color:var(--chalk-dim);margin:0 0 6px}
-  h1{font-family:"Anton",sans-serif;font-weight:400;font-size:54px;line-height:.9;
-    letter-spacing:.01em;margin:0;text-transform:uppercase}
-  h1 .dot{color:var(--marker)}
+    text-transform:uppercase;color:var(--ink-soft);margin:0 0 6px}
+  h1{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:54px;line-height:.9;
+    letter-spacing:-.01em;margin:0;text-transform:uppercase}
+  h1 .dot{color:var(--brick)}
 
   .hero{display:flex;align-items:baseline;gap:14px;margin:26px 0 4px}
-  .count{font-family:"Anton",sans-serif;font-size:78px;line-height:.8;color:var(--marker)}
-  .count-meta{font-family:"Space Mono",monospace;font-size:12px;color:var(--chalk-dim);
+  .count{font-family:"Archivo Black",sans-serif;font-size:78px;line-height:.8;color:var(--brick)}
+  .count-meta{font-family:"Space Mono",monospace;font-size:12px;color:var(--ink-soft);
     text-transform:uppercase;letter-spacing:.14em;line-height:1.5}
-  .count-meta b{color:var(--chalk);font-weight:700}
+  .count-meta b{color:var(--ink);font-weight:700}
 
   .cats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 4px}
-  .cat{background:var(--grip-2);border:1px solid var(--line);border-radius:14px;
-    padding:13px 14px 14px;cursor:pointer;text-align:left;transition:border-color .18s,background .18s;
+  .cat{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;
+    padding:13px 14px 14px;cursor:pointer;text-align:left;transition:border-color .18s,box-shadow .18s;
     color:inherit;font-family:inherit}
-  .cat.on{border-color:var(--marker);background:var(--grip-3)}
+  .cat.on{border-color:var(--brick);box-shadow:inset 0 0 0 1px var(--brick)}
   .cat-name{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.14em;
-    text-transform:uppercase;color:var(--chalk-dim)}
-  .cat.on .cat-name{color:var(--chalk)}
-  .cat-num{font-family:"Anton",sans-serif;font-size:26px;margin:6px 0 9px;line-height:1}
-  .cat-num span{color:var(--chalk-dim);font-size:15px}
-  .bar{height:5px;border-radius:99px;background:#0d0c09;overflow:hidden}
-  .bar > i{display:block;height:100%;background:var(--marker);border-radius:99px;
+    text-transform:uppercase;color:var(--ink-soft)}
+  .cat.on .cat-name{color:var(--ink)}
+  .cat-num{font-family:"Archivo Black",sans-serif;font-size:26px;margin:6px 0 9px;line-height:1}
+  .cat-num span{color:var(--ink-soft);font-size:15px}
+  .bar{height:5px;border-radius:99px;background:var(--line);overflow:hidden}
+  .bar > i{display:block;height:100%;background:var(--brick);border-radius:99px;
     transition:width .35s cubic-bezier(.4,0,.2,1)}
 
   .lbl{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.2em;
-    text-transform:uppercase;color:var(--chalk-dim);margin:30px 0 12px;
+    text-transform:uppercase;color:var(--ink-soft);margin:30px 0 12px;
     display:flex;align-items:center;gap:10px}
   .lbl::after{content:"";flex:1;height:1px;background:var(--line)}
 
   .next{display:flex;flex-direction:column;gap:8px}
-  .next-row{display:flex;align-items:center;gap:12px;background:var(--grip-2);
+  .next-row{display:flex;align-items:center;gap:12px;background:var(--paper-2);
     border:1px solid var(--line);border-radius:12px;padding:12px 13px}
   .next-row .nm{flex:1;font-weight:600;font-size:15px}
-  .next-row .tg{font-family:"Space Mono",monospace;font-size:10px;color:var(--chalk-dim);
+  .next-row .tg{font-family:"Space Mono",monospace;font-size:10px;color:var(--ink-soft);
     letter-spacing:.1em;text-transform:uppercase}
-  .log-btn{border:1px solid var(--marker);color:var(--marker);background:transparent;
+  .log-btn{border:1px solid var(--brick);color:var(--brick);background:transparent;
     font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
     padding:7px 12px;border-radius:9px;cursor:pointer;font-weight:700;transition:background .15s,color .15s}
-  .log-btn:active{background:var(--marker);color:var(--grip)}
-  .next-empty{font-size:14px;color:var(--chalk-dim);padding:6px 2px;line-height:1.5}
+  .log-btn:active{background:var(--brick);color:var(--paper)}
+  .next-empty{font-size:14px;color:var(--ink-soft);padding:6px 2px;line-height:1.5}
 
   .tier{font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.18em;
-    text-transform:uppercase;color:var(--chalk-dim);margin:20px 0 8px;padding-left:2px}
+    text-transform:uppercase;color:var(--ink-soft);margin:20px 0 8px;padding-left:2px}
   .row{display:flex;align-items:center;gap:13px;padding:13px 4px;border-bottom:1px solid var(--line);
     cursor:pointer}
   .row:last-child{border-bottom:0}
-  .tick{width:24px;height:24px;flex:none;border-radius:50%;border:2px solid var(--chalk-dim);
-    display:grid;place-items:center;transition:border-color .15s}
+  .tick{width:24px;height:24px;flex:none;border-radius:50%;border:2px solid var(--ink-soft);
+    display:grid;place-items:center;transition:border-color .15s,background .15s}
   .row.done{cursor:default}
-  .row.done .name{color:var(--chalk-dim)}
-  .row.done .tick{border-color:var(--land);background:var(--land-soft)}
-  .row.done .tick svg{stroke:var(--land)}
+  .row.done .name{color:var(--ink-soft)}
+  .row.done .tick{border-color:var(--gold);background:var(--gold)}
+  .row.done .tick svg{stroke:var(--ink)}
   .tick svg{width:13px;height:13px;stroke:transparent;stroke-width:3;fill:none;
     stroke-linecap:round;stroke-linejoin:round}
   .name{flex:1;font-size:16px;font-weight:500}
-  .pop{animation:pop .32s cubic-bezier(.34,1.56,.64,1)}
-  @keyframes pop{0%{transform:scale(.5) rotate(-12deg)}60%{transform:scale(1.18) rotate(4deg)}100%{transform:scale(1)}}
-  .date{font-family:"Space Mono",monospace;font-size:12px;color:var(--land);background:transparent;
+  /* Printed ink-stamp: presses down from above with a slight rotation. */
+  .pop{animation:stamp .3s cubic-bezier(.2,.75,.3,1)}
+  @keyframes stamp{
+    0%{transform:scale(1.55) rotate(-9deg);opacity:.15}
+    55%{transform:scale(.88) rotate(3deg);opacity:1;box-shadow:0 0 0 4px var(--brick-soft)}
+    100%{transform:scale(1) rotate(0);box-shadow:0 0 0 0 transparent}}
+  .date{font-family:"Space Mono",monospace;font-size:12px;color:var(--ink-soft);background:transparent;
     border:0;padding:2px 0;width:120px;text-align:right;cursor:pointer;letter-spacing:.02em}
-  .date::-webkit-calendar-picker-indicator{filter:invert(.7);opacity:.55;cursor:pointer}
-  .undo{border:0;background:transparent;color:var(--chalk-dim);cursor:pointer;font-size:16px;
+  .date::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
+  .undo{border:0;background:transparent;color:var(--ink-soft);cursor:pointer;font-size:16px;
     padding:2px 4px;line-height:1;flex:none}
-  .undo:active{color:var(--marker)}
+  .undo:active{color:var(--brick)}
 
   .add-toggle{margin-top:26px;width:100%;background:transparent;border:1px dashed var(--line);
-    color:var(--chalk-dim);border-radius:12px;padding:12px;cursor:pointer;
+    color:var(--ink-soft);border-radius:12px;padding:12px;cursor:pointer;
     font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
-  .add-form{margin-top:10px;background:var(--grip-2);border:1px solid var(--line);border-radius:12px;
+  .add-form{margin-top:10px;background:var(--paper-2);border:1px solid var(--line);border-radius:12px;
     padding:14px;display:none;gap:10px;flex-direction:column}
   .add-form.open{display:flex}
-  .add-form input,.add-form select{background:var(--grip);border:1px solid var(--line);
-    color:var(--chalk);border-radius:9px;padding:11px 12px;font-family:inherit;font-size:16px}
-  .add-form input:focus,.add-form select:focus{outline:none;border-color:var(--marker)}
-  .add-save{background:var(--marker);border:0;color:var(--grip);border-radius:9px;padding:12px;
+  .add-form input,.add-form select{background:var(--paper);border:1px solid var(--line);
+    color:var(--ink);border-radius:9px;padding:11px 12px;font-family:inherit;font-size:16px}
+  .add-form input:focus,.add-form select:focus{outline:none;border-color:var(--brick)}
+  .add-save{background:var(--brick);border:0;color:var(--paper);border-radius:9px;padding:12px;
     font-family:"Space Mono",monospace;font-weight:700;font-size:12px;letter-spacing:.12em;
     text-transform:uppercase;cursor:pointer}
 
   .foot{margin-top:34px;text-align:center;font-family:"Space Mono",monospace;font-size:10px;
-    color:var(--line);letter-spacing:.15em;text-transform:uppercase}
+    color:var(--ink-soft);letter-spacing:.15em;text-transform:uppercase}
 
   .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));
     transform:translateX(-50%) translateY(20px);
-    background:var(--grip-3);border:1px solid var(--line);color:var(--chalk);
+    background:var(--ink);border:1px solid var(--ink);color:var(--paper);
     padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;transition:.25s;z-index:5;
     pointer-events:none;max-width:90%}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}

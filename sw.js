@@ -1,18 +1,10 @@
-const CACHE = "trick-log-v3";
+const CACHE = "trick-log-v4";
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
   "./icons/icon-192.png",
-  "./icons/icon-512.png",
-  "./fonts/anton-latin.woff2",
-  "./fonts/anton-latin-ext.woff2",
-  "./fonts/spacegrotesk-latin.woff2",
-  "./fonts/spacegrotesk-latin-ext.woff2",
-  "./fonts/spacemono-400-latin.woff2",
-  "./fonts/spacemono-400-latin-ext.woff2",
-  "./fonts/spacemono-700-latin.woff2",
-  "./fonts/spacemono-700-latin-ext.woff2"
+  "./icons/icon-512.png"
 ];
 
 self.addEventListener("install", (e) => {
